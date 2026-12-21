@@ -1,1 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis Traducciones de Juegos</title>
+  <style>
+    :root {
+      --bg-dark: #0f1422;
+      --bg-card: #161d30;
+      --bg-card-hover: #1c253d;
+      --accent-yellow: #f5c438;
+      --accent-yellow-hover: #ffd659;
+      --text-main: #ffffff;
+      --text-muted: #b0b9cc;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top center, #182036 0%, var(--bg-dark) 55%, #0a0d16 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 50px 24px 80px;
+    }
+
+    /* Cabecera */
+    header {
+      margin-bottom: 50px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    header h1 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    header .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent-yellow);
+    }
+
+    /* Secciones */
+    section {
+      margin-bottom: 60px;
+    }
+
+    h2.section-title {
+      color: var(--accent-yellow);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: -0.3px;
+    }
+
+    /* Grid de Juegos */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .game-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      background-color: var(--bg-card-hover);
+      border-color: rgba(245, 196, 56, 0.35);
+    }
+
+    .game-cover {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      background-color: #0b0f1a;
+      display: block;
+    }
+
+    .game-info {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .game-meta {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent-yellow);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .game-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .game-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .btn-download {
+      display: inline-block;
+      text-align: center;
+      background-color: var(--accent-yellow);
+      color: #0f1422;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-download:hover {
+      background-color: var(--accent-yellow-hover);
+    }
+
+    /* Sección En Desarrollo */
+    .dev-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .dev-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .dev-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .dev-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .dev-percent {
+      color: var(--accent-yellow);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .dev-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background-color: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background-color: var(--accent-yellow);
+      border-radius: 99px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding-top: 30px;
+      border-top: 1px solid var(--border-subtle);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- CABECERA -->
+    <header>
+      <h1>Traducciones al Español</h1>
+      <p class="subtitle">Proyectos y parches de juegos traducidos por fans, gratis y en español.</p>
+      <nav>
+        <a href="#juegos">Juegos</a>
+        <a href="#en-desarrollo">En desarrollo</a>
+      </nav>
+    </header>
+
+    <!-- SECCIÓN JUEGOS -->
+    <section id="juegos">
+      <h2 class="section-title">Juegos</h2>
+      <div class="games-grid">
+
+        <!-- JUEGO 1 (Copia y pega este bloque para agregar más) -->
+        <article class="game-card">
+          <img
+            src="https://via.placeholder.com/600x340/161d30/f5c438?text=Portada+del+Juego"
+            alt="Portada de Juego de Ejemplo"
+            class="game-cover"
+          />
+          <div class="game-info">
+            <span class="game-meta">PS2 · v1.0</span>
+            <h3 class="game-title">Nombre del Juego 1</h3>
+            <p class="game-desc">Traducción completa de diálogos, menús e interfaz al español.</p>
+            <a href="https://drive.google.com" target="_blank" rel="noopener" class="btn-download">
+              Descargar parche
+            </a>
+          </div>
+        </article>
+
+        <!-- JUEGO 2 -->
+        <article class="game-card">
+          <img
+            src="https://via.placeholder.com/600x340/161d30/f5c438?text=Portada+del+Juego+2"
+            alt="Portada de Juego de Ejemplo 2"
+            class="game-cover"
+          />
+          <div class="game-info">
+            <span class="game-meta">PSP · v1.2</span>
+            <h3 class="game-title">Nombre del Juego 2</h3>
+            <p class="game-desc">Historia principal y objetos traducidos. Compatible con emulador y consola.</p>
+            <a href="https://drive.google.com" target="_blank" rel="noopener" class="btn-download">
+              Descargar parche
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SECCIÓN EN DESARROLLO -->
+    <section id="en-desarrollo">
+      <h2 class="section-title">En desarrollo</h2>
+      <div class="dev-list">
+
+        <!-- PROYECTO 1 (Copia y pega este bloque para agregar más) -->
+        <div class="dev-item">
+          <div class="dev-header">
+            <span class="dev-title">Nombre del Juego en Curso</span>
+            <span class="dev-percent">65%</span>
+          </div>
+          <p class="dev-desc">Traduciendo menús y diálogos del capítulo 3 al 6. Próximamente fase de pruebas.</p>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" style="width: 65%;"></div>
+          </div>
+        </div>
+
+        <!-- PROYECTO 2 -->
+        <div class="dev-item">
+          <div class="dev-header">
+            <span class="dev-title">Otro Proyecto Futuro</span>
+            <span class="dev-percent">20%</span>
+          </div>
+          <p class="dev-desc">Extracción de textos completada y comenzando con el glosario.</p>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" style="width: 20%;"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <p>Hecho con ❤️ para compartir traducciones de videojuegos.</p>
+    </footer>
+
+  </div>
+</body>
+</html>
