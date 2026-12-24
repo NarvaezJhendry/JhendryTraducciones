@@ -37,7 +37,7 @@
     }
 
     /* Cabecera con imagen de fondo */
-   header {
+    header {
       position: relative;
       width: 100%;
       min-height: 360px;
@@ -132,7 +132,7 @@
     }
 
     .game-cover {
-     width: 100%;
+      width: 100%;
       aspect-ratio: 4 / 5;
       object-fit: cover;
       object-position: center top;
@@ -239,6 +239,59 @@
       border-radius: 99px;
     }
 
+    /* Sección Contacto */
+    .contact-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .contact-text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .contact-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .contact-btn {
+      display: flex;
+      flex-direction: column;
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px 18px;
+      text-decoration: none;
+      color: var(--text-main);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .contact-btn:hover {
+      transform: translateY(-2px);
+      background-color: var(--bg-card-hover);
+      border-color: rgba(245, 196, 56, 0.45);
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent-yellow);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
     /* Footer */
     footer {
       text-align: center;
@@ -259,6 +312,7 @@
       <nav>
         <a href="#juegos">Juegos</a>
         <a href="#en-desarrollo">En desarrollo</a>
+        <a href="#contacto">Contacto</a>
       </nav>
     </div>
   </header>
@@ -278,7 +332,7 @@
             class="game-cover"
           />
           <div class="game-info">
-            <span class="game-meta">Consola: NDS · v1.0 Diciembre 2026 </span>
+            <span class="game-meta">Consola: NDS · v1.0 Diciembre 2026</span>
             <h3 class="game-title">Spectral Force Genesis</h3>
             <p class="game-desc">Una épica fusión de RPG táctico y estrategia en tiempo real. En el año 1064, una brutal guerra estalla en el mundo de Neverland. Elige tu nación, forja tu destino y unifica las facciones en conflicto mediante el poder de la diplomacia o el filo de tu espada.</p>
             <a href="https://www.mediafire.com/file/au2acuow83911ne/Spectral_Force_Genesis_%2528ES%2529_%2528Jhendry%2529.rar/file" target="_blank" rel="noopener" class="btn-download">
@@ -297,9 +351,8 @@
           <div class="game-info">
             <span class="game-meta">Consola: Snes · v1.0</span>
             <h3 class="game-title">Kunio-kun Baseball</h3>
-            <p class="game-desc">Una frenética mezcla de béisbol arcade y acción callejera al más puro estilo Kunio-kun. Ante un torneo sin reglas organizado por el Grupo Tōdō, Sugata toma el mando del equipo de la Preparatoria Nekketsu para salvar su club. Reúne a los mejores jugadores, golpea a tus rivales y domina el diamante usando tiros especiales devastadores.
-</p>
-            <a href="#En-Desarrollo" target="_blank" rel="noopener" class="btn-download">
+            <p class="game-desc">Una frenética mezcla de béisbol arcade y acción callejera al más puro estilo Kunio-kun. Ante un torneo sin reglas organizado por el Grupo Tōdō, Sugata toma el mando del equipo de la Preparatoria Nekketsu para salvar su club. Reúne a los mejores jugadores, golpea a tus rivales y domina el diamante usando tiros especiales devastadores.</p>
+            <a href="#en-desarrollo" class="btn-download">
               Descargar Juego
             </a>
           </div>
@@ -319,7 +372,7 @@
             <span class="dev-title">Kunio-kun Baseball</span>
             <span class="dev-percent">10%</span>
           </div>
-          <p class="dev-desc">Traduciendo los dialogos de los personajes.</p>
+          <p class="dev-desc">Traduciendo los diálogos de los personajes.</p>
           <div class="progress-bar-bg">
             <div class="progress-bar-fill" style="width: 10%;"></div>
           </div>
@@ -328,7 +381,7 @@
         <!-- PROYECTO 2 -->
         <div class="dev-item">
           <div class="dev-header">
-            <span class="dev-title">Aun sin definir</span>
+            <span class="dev-title">Aún sin definir</span>
             <span class="dev-percent">0%</span>
           </div>
           <p class="dev-desc">....</p>
@@ -337,6 +390,24 @@
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- SECCIÓN CONTACTO -->
+    <section id="contacto">
+      <h2 class="section-title">Contacto</h2>
+      <div class="contact-card">
+        <p class="contact-text">¿Encontraste algún error en una traducción, tienes dudas o quieres sugerir un juego? Escríbeme por cualquiera de estos medios:</p>
+        <div class="contact-links">
+          <a href="https://t.me/JhendryJose" target="_blank" rel="noopener" class="contact-btn">
+            <span class="contact-label">Telegram</span>
+            <span class="contact-value">@JhendryJose</span>
+          </a>
+          <a href="mailto:Narvaez.jhendry@gmail.com" class="contact-btn">
+            <span class="contact-label">Correo electrónico</span>
+            <span class="contact-value">Narvaez.jhendry@gmail.com</span>
+          </a>
+        </div>
       </div>
     </section>
 
