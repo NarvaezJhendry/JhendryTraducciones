@@ -292,6 +292,48 @@
       word-break: break-word;
     }
 
+    .contact-email-box {
+      cursor: default;
+    }
+
+    .contact-email-box:hover {
+      transform: none;
+    }
+
+    .email-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .email-link {
+      color: var(--text-main);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .email-link:hover {
+      color: var(--accent-yellow);
+    }
+
+    .copy-btn {
+      background-color: var(--accent-yellow);
+      color: #0f1422;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--accent-yellow-hover);
+    }
+
     /* Footer */
     footer {
       text-align: center;
@@ -403,10 +445,27 @@
             <span class="contact-label">Telegram</span>
             <span class="contact-value">@JhendryJose</span>
           </a>
-          <a href="mailto:Narvaez.jhendry@gmail.com" class="contact-btn">
+
+          <div class="contact-btn contact-email-box">
             <span class="contact-label">Correo electrónico</span>
-            <span class="contact-value">Narvaez.jhendry@gmail.com</span>
-          </a>
+            <div class="email-row">
+              <a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=Narvaez.jhendry@gmail.com"
+                target="_blank"
+                rel="noopener"
+                class="contact-value email-link"
+              >
+                Narvaez.jhendry@gmail.com
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="Narvaez.jhendry@gmail.com"
+              >
+                Copiar
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -416,5 +475,22 @@
     </footer>
 
   </div>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy');
+        try {
+          await navigator.clipboard.writeText(text);
+          const prev = btn.textContent;
+          btn.textContent = 'Copiado';
+          setTimeout(() => { btn.textContent = prev; }, 1600);
+        } catch {
+          btn.textContent = 'Error';
+        }
+      });
+    });
+  </script>
 </body>
 </html>
+            
