@@ -31,9 +31,28 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 10px 24px 80px;
+    }
+
+    /* Layout de 2 columnas (Principal + Perfil a la derecha) */
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .layout-grid {
+        grid-template-columns: 1fr 270px;
+      }
+
+      .profile-sidebar {
+        position: sticky;
+        top: 24px;
+      }
     }
 
     /* Cabecera con imagen de fondo */
@@ -56,7 +75,7 @@
 
     .header-inner {
       width: 100%;
-      max-width: 960px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 44px 24px;
     }
@@ -111,7 +130,7 @@
     /* Grid de Juegos */
     .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 24px;
     }
 
@@ -182,6 +201,82 @@
     }
 
     .btn-download:hover {
+      background-color: var(--accent-yellow-hover);
+    }
+
+    /* Tarjeta Mi Perfil (derecha) */
+    .profile-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .profile-card:hover {
+      border-color: rgba(245, 196, 56, 0.35);
+    }
+
+    .profile-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent-yellow);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .profile-img-link {
+      display: block;
+      width: 100%;
+      max-width: 210px;
+      margin: 0 auto 14px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .profile-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .profile-img-link:hover .profile-img {
+      transform: scale(1.04);
+    }
+
+    .profile-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .profile-bio {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .profile-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background-color: var(--accent-yellow);
+      color: #0f1422;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .profile-btn:hover {
       background-color: var(--accent-yellow-hover);
     }
 
@@ -318,98 +413,123 @@
   </header>
 
   <div class="container">
+    <div class="layout-grid">
 
-    <!-- SECCIÓN JUEGOS -->
-    <section id="juegos">
-      <h2 class="section-title">Juegos</h2>
-      <div class="games-grid">
+      <!-- COLUMNA PRINCIPAL (IZQUIERDA) -->
+      <main>
 
-        <!-- JUEGO 1 (Copia y pega este bloque para agregar más) -->
-        <article class="game-card">
-          <img
-            src="Portada.jpeg"
-            alt="Portada de Spectral Force Genesis"
-            class="game-cover"
-          />
-          <div class="game-info">
-            <span class="game-meta">Consola: NDS · v1.0 Diciembre 2026</span>
-            <h3 class="game-title">Spectral Force Genesis</h3>
-            <p class="game-desc">Una épica fusión de RPG táctico y estrategia en tiempo real. En el año 1064, una brutal guerra estalla en el mundo de Neverland. Elige tu nación, forja tu destino y unifica las facciones en conflicto mediante el poder de la diplomacia o el filo de tu espada.</p>
-            <a href="https://www.mediafire.com/file/au2acuow83911ne/Spectral_Force_Genesis_%2528ES%2529_%2528Jhendry%2529.rar/file" target="_blank" rel="noopener" class="btn-download">
-              Descargar Juego
-            </a>
+        <!-- SECCIÓN JUEGOS -->
+        <section id="juegos">
+          <h2 class="section-title">Juegos</h2>
+          <div class="games-grid">
+
+            <!-- JUEGO 1 (Copia y pega este bloque para agregar más) -->
+            <article class="game-card">
+              <img
+                src="Portada.jpeg"
+                alt="Portada de Spectral Force Genesis"
+                class="game-cover"
+              />
+              <div class="game-info">
+                <span class="game-meta">Consola: NDS · v1.0 Diciembre 2026</span>
+                <h3 class="game-title">Spectral Force Genesis</h3>
+                <p class="game-desc">Una épica fusión de RPG táctico y estrategia en tiempo real. En el año 1064, una brutal guerra estalla en el mundo de Neverland. Elige tu nación, forja tu destino y unifica las facciones en conflicto mediante el poder de la diplomacia o el filo de tu espada.</p>
+                <a href="https://www.mediafire.com/file/au2acuow83911ne/Spectral_Force_Genesis_%2528ES%2529_%2528Jhendry%2529.rar/file" target="_blank" rel="noopener" class="btn-download">
+                  Descargar Juego
+                </a>
+              </div>
+            </article>
+
+            <!-- JUEGO 2 -->
+            <article class="game-card">
+              <img
+                src="Portadas/kuniobaseballportada.jpg"
+                alt="Portada de kunio kun baseball"
+                class="game-cover"
+              />
+              <div class="game-info">
+                <span class="game-meta">Consola: Snes · v1.0</span>
+                <h3 class="game-title">Kunio-kun Baseball</h3>
+                <p class="game-desc">Una frenética mezcla de béisbol arcade y acción callejera al más puro estilo Kunio-kun. Ante un torneo sin reglas organizado por el Grupo Tōdō, Sugata toma el mando del equipo de la Preparatoria Nekketsu para salvar su club. Reúne a los mejores jugadores, golpea a tus rivales y domina el diamante usando tiros especiales devastadores.</p>
+                <a href="#en-desarrollo" class="btn-download">
+                  Descargar Juego
+                </a>
+              </div>
+            </article>
+
           </div>
-        </article>
+        </section>
 
-        <!-- JUEGO 2 -->
-        <article class="game-card">
-          <img
-            src="Portadas/kuniobaseballportada.jpg"
-            alt="Portada de kunio kun baseball"
-            class="game-cover"
-          />
-          <div class="game-info">
-            <span class="game-meta">Consola: Snes · v1.0</span>
-            <h3 class="game-title">Kunio-kun Baseball</h3>
-            <p class="game-desc">Una frenética mezcla de béisbol arcade y acción callejera al más puro estilo Kunio-kun. Ante un torneo sin reglas organizado por el Grupo Tōdō, Sugata toma el mando del equipo de la Preparatoria Nekketsu para salvar su club. Reúne a los mejores jugadores, golpea a tus rivales y domina el diamante usando tiros especiales devastadores.</p>
-            <a href="#en-desarrollo" class="btn-download">
-              Descargar Juego
-            </a>
+        <!-- SECCIÓN EN DESARROLLO -->
+        <section id="en-desarrollo">
+          <h2 class="section-title">En desarrollo</h2>
+          <div class="dev-list">
+
+            <!-- PROYECTO 1 (Copia y pega este bloque para agregar más) -->
+            <div class="dev-item">
+              <div class="dev-header">
+                <span class="dev-title">Kunio-kun Baseball</span>
+                <span class="dev-percent">10%</span>
+              </div>
+              <p class="dev-desc">Traduciendo los diálogos de los personajes.</p>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: 10%;"></div>
+              </div>
+            </div>
+
+            <!-- PROYECTO 2 -->
+            <div class="dev-item">
+              <div class="dev-header">
+                <span class="dev-title">Aún sin definir</span>
+                <span class="dev-percent">0%</span>
+              </div>
+              <p class="dev-desc">....</p>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+
           </div>
-        </article>
+        </section>
 
-      </div>
-    </section>
-
-    <!-- SECCIÓN EN DESARROLLO -->
-    <section id="en-desarrollo">
-      <h2 class="section-title">En desarrollo</h2>
-      <div class="dev-list">
-
-        <!-- PROYECTO 1 (Copia y pega este bloque para agregar más) -->
-        <div class="dev-item">
-          <div class="dev-header">
-            <span class="dev-title">Kunio-kun Baseball</span>
-            <span class="dev-percent">10%</span>
+        <!-- SECCIÓN CONTACTO -->
+        <section id="contacto">
+          <h2 class="section-title">Contacto</h2>
+          <div class="contact-card">
+            <p class="contact-text">¿Encontraste algún error en una traducción, tienes dudas o quieres sugerir un juego? Escríbeme por cualquiera de estos medios:</p>
+            <div class="contact-links">
+              <a href="https://t.me/JhendryJose" target="_blank" rel="noopener" class="contact-btn">
+                <span class="contact-label">Telegram</span>
+                <span class="contact-value">@JhendryJose</span>
+              </a>
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=Narvaez.jhendry@gmail.com" target="_blank" rel="noopener" class="contact-btn">
+                <span class="contact-label">Correo electrónico</span>
+                <span class="contact-value">Narvaez.jhendry@gmail.com</span>
+              </a>
+            </div>
           </div>
-          <p class="dev-desc">Traduciendo los diálogos de los personajes.</p>
-          <div class="progress-bar-bg">
-            <div class="progress-bar-fill" style="width: 10%;"></div>
-          </div>
-        </div>
+        </section>
 
-        <!-- PROYECTO 2 -->
-        <div class="dev-item">
-          <div class="dev-header">
-            <span class="dev-title">Aún sin definir</span>
-            <span class="dev-percent">0%</span>
-          </div>
-          <p class="dev-desc">....</p>
-          <div class="progress-bar-bg">
-            <div class="progress-bar-fill" style="width: 0%;"></div>
-          </div>
-        </div>
+      </main>
 
-      </div>
-    </section>
-
-    <!-- SECCIÓN CONTACTO -->
-    <section id="contacto">
-      <h2 class="section-title">Contacto</h2>
-      <div class="contact-card">
-        <p class="contact-text">¿Encontraste algún error en una traducción, tienes dudas o quieres sugerir un juego? Escríbeme por cualquiera de estos medios:</p>
-        <div class="contact-links">
-          <a href="https://t.me/JhendryJose" target="_blank" rel="noopener" class="contact-btn">
-            <span class="contact-label">Telegram</span>
-            <span class="contact-value">@JhendryJose</span>
+      <!-- COLUMNA DERECHA (MI PERFIL) -->
+      <aside class="profile-sidebar">
+        <div class="profile-card">
+          <p class="profile-label">Mi perfil</p>
+          <a href="#contacto" class="profile-img-link" title="Ir a contacto">
+            <img
+              src="perfil.jpg"
+              alt="Foto de perfil de Jhendry"
+              class="profile-img"
+            />
           </a>
-          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=Narvaez.jhendry@gmail.com" target="_blank" rel="noopener" class="contact-btn">
-            <span class="contact-label">Correo electrónico</span>
-            <span class="contact-value">Narvaez.jhendry@gmail.com</span>
-          </a>
+          <h3 class="profile-name">Jhendry</h3>
+          <p class="profile-bio">Traductor fan de videojuegos clásicos y RPGs al español.</p>
+          <a href="#contacto" class="profile-btn">Ir a contacto</a>
         </div>
-      </div>
-    </section>
+      </aside>
+
+    </div>
 
     <footer>
       <p>Hecho con ❤️ para compartir traducciones de videojuegos.</p>
