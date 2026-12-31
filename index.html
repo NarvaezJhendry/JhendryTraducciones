@@ -199,76 +199,6 @@
       background-color: var(--accent-yellow-hover);
     }
 
-    /* Sección Novedades / Logs */
-    .changelog-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .log-entry {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-left: 3px solid var(--accent-yellow);
-      border-radius: 12px;
-      padding: 20px;
-    }
-
-    .log-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .log-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .log-badge {
-      background-color: rgba(245, 196, 56, 0.14);
-      color: var(--accent-yellow);
-      border: 1px solid rgba(245, 196, 56, 0.35);
-      border-radius: 6px;
-      padding: 2px 9px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .log-date {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
-
-    .log-title {
-      font-size: 1.12rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .log-summary {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-bottom: 10px;
-    }
-
-    .log-notes {
-      padding-left: 18px;
-      color: #d6dde9;
-      font-size: 0.9rem;
-    }
-
-    .log-notes li {
-      margin-bottom: 4px;
-    }
-
     /* Sección En Desarrollo */
     .dev-list {
       display: flex;
@@ -471,7 +401,7 @@
       <p class="subtitle">Juegos traducidos por un fan, gratis y en español.</p>
       <nav>
         <a href="#juegos">Juegos</a>
-        <a href="#novedades">Novedades</a>
+        <a href="novedades.html">Novedades</a>
         <a href="#en-desarrollo">En desarrollo</a>
         <a href="#contacto">Contacto</a>
       </nav>
@@ -489,7 +419,7 @@
           <h2 class="section-title">Juegos</h2>
           <div class="games-grid">
 
-            <!-- JUEGO 1 (Copia y pega este bloque para agregar más) -->
+            <!-- JUEGO 1 -->
             <article class="game-card">
               <img
                 src="Portada.jpeg"
@@ -526,67 +456,12 @@
           </div>
         </section>
 
-        <!-- SECCIÓN NOVEDADES / LOGS -->
-        <section id="novedades">
-          <h2 class="section-title">Novedades y logs</h2>
-          <div class="changelog-list">
-
-            <!-- ENTRADA 1 (Copia y pega este bloque arriba para nuevas actualizaciones) -->
-            <article class="log-entry">
-              <div class="log-top">
-                <div class="log-meta">
-                  <span class="log-badge">v1.2</span>
-                  <span class="log-date">Enero 2027</span>
-                </div>
-              </div>
-              <h3 class="log-title">Spectral Force Genesis — Parche de estabilidad en transición de turno</h3>
-              <p class="log-summary">Corrección crítica del bloqueo al iniciar el ciclo del mes de batalla.</p>
-              <ul class="log-notes">
-                <li>Resuelto un desbordamiento/desalineación de punteros en la rutina de carga del mes de batalla que provocaba un softlock o excepción fatal.</li>
-                <li>Ajuste de longitudes de cadena y tablas de referencia en los eventos de transición para mantener la integridad en memoria.</li>
-              </ul>
-            </article>
-
-            <!-- ENTRADA 2 -->
-            <article class="log-entry">
-              <div class="log-top">
-                <div class="log-meta">
-                  <span class="log-badge">En progreso</span>
-                  <span class="log-date">Diciembre 2026</span>
-                </div>
-              </div>
-              <h3 class="log-title">Kunio-kun Baseball — Avance al 10%</h3>
-              <p class="log-summary">Primer registro público de trabajo en la traducción de SNES.</p>
-              <ul class="log-notes">
-                <li>Inicio de la traducción de diálogos de personajes.</li>
-                <li>Revisión de términos base para equipos y menús.</li>
-              </ul>
-            </article>
-
-            <!-- ENTRADA 3 -->
-            <article class="log-entry">
-              <div class="log-top">
-                <div class="log-meta">
-                  <span class="log-badge">v1.0</span>
-                  <span class="log-date">Diciembre 2026</span>
-                </div>
-              </div>
-              <h3 class="log-title">Spectral Force Genesis — Lanzamiento inicial</h3>
-              <p class="log-summary">Paquete publicado en MediaFire listo para probar.</p>
-              <ul class="log-notes">
-                <li>Primera versión jugable disponible en la sección de Juegos.</li>
-              </ul>
-            </article>
-
-          </div>
-        </section>
-
         <!-- SECCIÓN EN DESARROLLO -->
         <section id="en-desarrollo">
           <h2 class="section-title">En desarrollo</h2>
           <div class="dev-list">
 
-            <!-- PROYECTO 1 (Copia y pega este bloque para agregar más) -->
+            <!-- PROYECTO 1 -->
             <div class="dev-item">
               <div class="dev-header">
                 <span class="dev-title">Kunio-kun Baseball</span>
