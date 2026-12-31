@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>En desarrollo — Traducciones al Español</title>
+  <style>
+    :root {
+      --bg-dark: #0f1422;
+      --bg-card: #161d30;
+      --bg-card-hover: #1c253d;
+      --accent-yellow: #f5c438;
+      --accent-yellow-hover: #ffd659;
+      --text-main: #ffffff;
+      --text-muted: #b0b9cc;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top center, #182036 0%, var(--bg-dark) 55%, #0a0d16 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 24px 80px;
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .layout-grid {
+        grid-template-columns: 1fr 270px;
+      }
+    }
+
+    header {
+      position: relative;
+      width: 100%;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(15, 20, 34, 0.45) 0%,
+          rgba(15, 20, 34, 0.65) 55%,
+          #0f1422 100%
+        ),
+        url("header2.png") center 35% / cover no-repeat;
+      margin-bottom: 36px;
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 44px 24px;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+    }
+
+    header .subtitle {
+      color: #dce3f0;
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+      max-width: 600px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--accent-yellow);
+    }
+
+    section {
+      margin-bottom: 60px;
+    }
+
+    h2.section-title {
+      color: var(--accent-yellow);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: -0.3px;
+    }
+
+    .dev-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .dev-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .dev-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .dev-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .dev-percent {
+      color: var(--accent-yellow);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .dev-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background-color: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background-color: var(--accent-yellow);
+      border-radius: 99px;
+    }
+
+    .profile-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .profile-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent-yellow);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .profile-img-link {
+      display: block;
+      width: 100%;
+      max-width: 210px;
+      margin: 0 auto 14px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .profile-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .profile-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .profile-bio {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .profile-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background-color: var(--accent-yellow);
+      color: #0f1422;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .profile-btn:hover {
+      background-color: var(--accent-yellow-hover);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding-top: 30px;
+      border-top: 1px solid var(--border-subtle);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <h1>En desarrollo</h1>
+      <p class="subtitle">Estado actual y porcentajes de avance de las traducciones activas.</p>
+      <nav>
+        <a href="index.html">Juegos</a>
+        <a href="novedades.html">Novedades</a>
+        <a href="en-desarrollo.html" class="active">En desarrollo</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="layout-grid">
+
+      <main>
+        <section>
+          <h2 class="section-title">Proyectos en curso</h2>
+          <div class="dev-list">
+
+            <!-- PROYECTO 1 -->
+            <div class="dev-item">
+              <div class="dev-header">
+                <span class="dev-title">Kunio-kun Baseball</span>
+                <span class="dev-percent">65%</span>
+              </div>
+              <p class="dev-desc">Traduciendo los diálogos de los personajes.</p>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: 65%;"></div>
+              </div>
+            </div>
+
+            <!-- PROYECTO 2 -->
+            <div class="dev-item">
+              <div class="dev-header">
+                <span class="dev-title">Aún sin definir</span>
+                <span class="dev-percent">0%</span>
+              </div>
+              <p class="dev-desc">....</p>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+      </main>
+
+      <aside class="profile-sidebar">
+        <div class="profile-card">
+          <p class="profile-label">Mi perfil</p>
+          <a href="contacto.html" class="profile-img-link" title="Ir a contacto">
+            <img
+              src="Portadas/perfil.jpg"
+              alt="Foto de perfil de Jhendry"
+              class="profile-img"
+            />
+          </a>
+          <h3 class="profile-name">Jhendry</h3>
+          <p class="profile-bio">Traductor fan de videojuegos clásicos y RPGs al español.</p>
+          <a href="contacto.html" class="profile-btn">Ir a contacto</a>
+        </div>
+      </aside>
+
+    </div>
+
+    <footer>
+      <p>Hecho con ❤️ para compartir traducciones de videojuegos.</p>
+    </footer>
+  </div>
+
+</body>
+</html>
