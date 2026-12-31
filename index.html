@@ -199,6 +199,130 @@
       background-color: var(--accent-yellow-hover);
     }
 
+    /* Sección Novedades / Logs */
+    .changelog-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .log-entry {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-yellow);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .log-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .log-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .log-badge {
+      background-color: rgba(245, 196, 56, 0.14);
+      color: var(--accent-yellow);
+      border: 1px solid rgba(245, 196, 56, 0.35);
+      border-radius: 6px;
+      padding: 2px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .log-date {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .log-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .log-summary {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .log-notes {
+      padding-left: 18px;
+      color: #d6dde9;
+      font-size: 0.9rem;
+    }
+
+    .log-notes li {
+      margin-bottom: 4px;
+    }
+
+    /* Sección En Desarrollo */
+    .dev-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .dev-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .dev-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .dev-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .dev-percent {
+      color: var(--accent-yellow);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .dev-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background-color: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background-color: var(--accent-yellow);
+      border-radius: 99px;
+    }
+
     /* Tarjeta Mi Perfil (derecha) */
     .profile-card {
       background-color: var(--bg-card);
@@ -275,60 +399,6 @@
       background-color: var(--accent-yellow-hover);
     }
 
-    /* Sección En Desarrollo */
-    .dev-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .dev-item {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 20px;
-    }
-
-    .dev-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .dev-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-
-    .dev-percent {
-      color: var(--accent-yellow);
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .dev-desc {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 14px;
-    }
-
-    .progress-bar-bg {
-      width: 100%;
-      height: 8px;
-      background-color: rgba(255, 255, 255, 0.08);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      background-color: var(--accent-yellow);
-      border-radius: 99px;
-    }
-
     /* Sección Contacto */
     .contact-card {
       background-color: var(--bg-card);
@@ -401,6 +471,7 @@
       <p class="subtitle">Juegos traducidos por un fan, gratis y en español.</p>
       <nav>
         <a href="#juegos">Juegos</a>
+        <a href="#novedades">Novedades</a>
         <a href="#en-desarrollo">En desarrollo</a>
         <a href="#contacto">Contacto</a>
       </nav>
@@ -450,6 +521,45 @@
                   Descargar Juego
                 </a>
               </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- SECCIÓN NOVEDADES / LOGS -->
+        <section id="novedades">
+          <h2 class="section-title">Novedades y logs</h2>
+          <div class="changelog-list">
+
+            <!-- ENTRADA 1 (Copia y pega este bloque arriba para nuevas actualizaciones) -->
+            <article class="log-entry">
+              <div class="log-top">
+                <div class="log-meta">
+                  <span class="log-badge">En progreso</span>
+                  <span class="log-date">Diciembre 2026</span>
+                </div>
+              </div>
+              <h3 class="log-title">Kunio-kun Baseball — Avance al 10%</h3>
+              <p class="log-summary">Primer registro público de trabajo en la traducción de SNES.</p>
+              <ul class="log-notes">
+                <li>Inicio de la traducción de diálogos de personajes.</li>
+                <li>Revisión de términos base para equipos y menús.</li>
+              </ul>
+            </article>
+
+            <!-- ENTRADA 2 -->
+            <article class="log-entry">
+              <div class="log-top">
+                <div class="log-meta">
+                  <span class="log-badge">v1.0</span>
+                  <span class="log-date">Diciembre 2026</span>
+                </div>
+              </div>
+              <h3 class="log-title">Spectral Force Genesis — Lanzamiento inicial</h3>
+              <p class="log-summary">Paquete publicado en MediaFire listo para probar.</p>
+              <ul class="log-notes">
+                <li>Primera versión jugable disponible en la sección de Juegos.</li>
+              </ul>
             </article>
 
           </div>
@@ -513,7 +623,7 @@
           <p class="profile-label">Mi perfil</p>
           <a href="#contacto" class="profile-img-link" title="Ir a contacto">
             <img
-              src="Portadas/perfil.jpg"
+              src="perfil.jpg"
               alt="Foto de perfil de Jhendry"
               class="profile-img"
             />
